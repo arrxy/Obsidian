@@ -114,4 +114,3 @@ Start with the term that appears in the fewest documents. Stop early if the inte
 ==postings(first(terms))== gets the **document IDs for the first term** in the list.
 ==rest(terms)== returns the list with its first term removed
 
-change
