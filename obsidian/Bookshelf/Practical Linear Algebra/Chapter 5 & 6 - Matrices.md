@@ -67,4 +67,78 @@ $(LIVE)^T = E^T V^T I^T L^T$
 $A^TA$ and $AA^T$ is symmetrical even if $A$ is not symmetrical.
 ### Matrix Norms (Element Wise)
 - **Frobenius norm** : $\lVert M \rVert_{\mathrm{F}}= \sqrt{\sum_{i=1}^{m}\sum_{j=1}^{n} \lvert M_{ij}\rvert^2}$
-- 
+- This is $l2$ norm of a Matrix
+### Matrix Trace and Frobenius Norm
+- The _trace_ of a matrix is the sum of its diagonal elements $tr(A)$, exists only for square Matrix
+- $$
+\lVert A \rVert_{\mathrm{F}}
+= \sqrt{\sum_{i=1}^{M} \sum_{j=1}^{N} a_{ij}^{2}}
+= \sqrt{\operatorname{tr}\!\left(A^{\top}A\right)}
+$$
+## Matrix Spaces
+Matrix spaces are essentially just linear weighted combinations of different features of a matrix.
+#### Column Space
+Conceptualize Matrix as a set of column vectors.
+We consider the infinity of real-valued scalars instead of working with a specific set of scalars. An infinite number of scalars gives an infinite number of ways to combine a set of vectors. (Give each column a real-valued weight. The column space is the set of vectors you can produce by trying every possible choice of weights)
+
+##### Example 1 - All of $\mathbb{R}^2$
+
+$$
+A=\begin{bmatrix}1&1\\3&2\end{bmatrix},
+\qquad
+\lambda_1\begin{bmatrix}1\\3\end{bmatrix}
++\lambda_2\begin{bmatrix}1\\2\end{bmatrix}
+=\begin{bmatrix}\lambda_1+\lambda_2\\3\lambda_1+2\lambda_2\end{bmatrix}.
+$$
+
+The two columns point in different directions, so they are **linearly independent**. To see that we can reach any vector $(x,y)$, so x = $\lambda_1 + \lambda_2$ and $y = 3\lambda_1 + 2\lambda_2$, choose $\lambda_1=y-2x$ and $\lambda_2=3x-y$. Substituting these weights gives $(x,y)$.
+
+**Column space:** all of $\mathbb{R}^2$. Its dimension is **2**.
+
+![[column-space-r2-plot.png|423]]
+
+##### Example 2 - A line in $\mathbb{R}^2$
+
+$$
+A=\begin{bmatrix}1&2\\3&6\end{bmatrix},
+\qquad
+\lambda_1\begin{bmatrix}1\\3\end{bmatrix}
++\lambda_2\begin{bmatrix}2\\6\end{bmatrix}
+=(\lambda_1+2\lambda_2)\begin{bmatrix}1\\3\end{bmatrix}.
+$$
+
+The second column is twice the first, so the columns are **linearly dependent**. Both weights combine into a single scalar $t=\lambda_1+2\lambda_2$. As $t$ varies over all real numbers, the output $(t,3t)$ traces a line.
+
+**Column space:** the line $y=3x$ through the origin. Its dimension is **1**.![[column-space-line-plot.png|360]]
+##### Example 3 - A plane in $\mathbb{R}^3$
+
+$$
+A=\begin{bmatrix}3&0\\5&2\\1&2\end{bmatrix},
+\qquad
+\lambda_1\begin{bmatrix}3\\5\\1\end{bmatrix}
++\lambda_2\begin{bmatrix}0\\2\\2\end{bmatrix}
+=\begin{bmatrix}3\lambda_1\\5\lambda_1+2\lambda_2\\\lambda_1+2\lambda_2\end{bmatrix}.
+$$
+
+Each column has three entries, so the output lives in $\mathbb{R}^3$. The two columns are **linearly independent**, giving two directions of movement. Together, they span a plane through the origin.
+
+From the output coordinates, $x=3\lambda_1$ and $y-z=4\lambda_1$. Eliminating $\lambda_1$ gives the equation of the plane.
+
+**Column space:** the plane $4x=3(y-z)$ in $\mathbb{R}^3$. Its dimension is **2**.
+![[column-space-plane-plot.png|366]]
+The **number of rows** tells you how many coordinates each output vector has. The **number of linearly independent columns** tells you the dimension of the column space. The ***column space*** is the set of vectors you can reach by combining the columns. Its ***dimension*** is the number of independent directions you need to reach every vector in that set.
+
+#### Row Space
+Row space is same as Column space, instead of column vectors we consider the Matrix as stacked up row vectors.
+
+#### Null Space
+The column space can be summarized as the following equation.
+$Ax = b$
+$x$ supplies the weights and $b$ is the vector those weights produce.
+The **null** space can be summarized as : 
+$Ay = 0$
+***Can we find some set of coefficients in such that the weighted combination of columns in produces the zeros vector, not all of which are 0 ?***
+
+**Full-rank** and **full column-rank matrices** have **empty null spaces**, whereas reduced-rank matrices have nonempty (nontrivial) null spaces.
+
+Row Space is orthogonal to Null Space
