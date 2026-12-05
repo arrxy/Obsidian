@@ -75,7 +75,7 @@ $A^TA$ and $AA^T$ is symmetrical even if $A$ is not symmetrical.
 = \sqrt{\sum_{i=1}^{M} \sum_{j=1}^{N} a_{ij}^{2}}
 = \sqrt{\operatorname{tr}\!\left(A^{\top}A\right)}
 $$
-## Matrix Spaces
+### Matrix Spaces
 Matrix spaces are essentially just linear weighted combinations of different features of a matrix.
 #### Column Space
 Conceptualize Matrix as a set of column vectors.
@@ -142,3 +142,30 @@ $Ay = 0$
 **Full-rank** and **full column-rank matrices** have **empty null spaces**, whereas reduced-rank matrices have nonempty (nontrivial) null spaces.
 
 Row Space is orthogonal to Null Space
+
+### Rank
+There are several equivalent interpretations and definitions of matrix rank. Those include:
+1. The largest number of columns (or rows) that form a linearly independent set.
+2. The dimensionality of the column space (which is the same as the dimensionality of the row space).
+3. The number of dimensions containing information in the matrix. This is not the same as the total number of columns or rows in the matrix, because of possible linear dependencies.
+4. The number of nonzero singular values of the matrix.
+
+#### Rank of Special Matrices
+1. ***Vectors***: All vectors have rank 1. The only exception is the zeros vector.
+2. ***Zeros** **matrices***: 0
+3. ***Identity matrices***: The rank of the identity matrix equals the number of rows (which equals the number of columns)
+4. ***Diagonal matrices***: The rank of a diagonal matrix equals the number of nonzero diagonal elements
+5. ***Triangular matrices***: A triangular matrix is full rank only if there are nonzero values in all diagonal elements. A triangular matrix with at least one zero in the diagonal will be reduced rank (the exact rank will depend on the numerical values in the matrix).
+6. ***Rank-1 matrices***: A rank-1 matrix has—​you guessed it—​a rank of 1. This means that there is actually only one column’s worth of information (alternatively: there is only one row’s worth of information) in the matrix, and all other columns (or rows) are simply linear multiples. 
+#### Rank of Added or multiplied Matrices
+1. $rank(A + B) \leq rank(A) + rank(B)$
+2. $rank(AB) \leq min\{rank(A), rank(B)\}$
+
+#### Rank of shifted Matrices
+Simply put: shifted matrices have full rank. In fact, one of the primary goals of shifting a square matrix is to increase its rank from _r_ < _M_ to _r_ = _M_.
+An obvious example is shifting the zeros matrix by the identity matrix. The rank of $0 + I$ the resulting sum is a full-rank matrix.
+
+#### Rank Applications ?
+1. $v \in C(A)$
+	**_augmenting_ a Matrix**
+	To augment a matrix means to add extra columns to the right-hand side of the matrix.
