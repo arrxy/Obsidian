@@ -32,7 +32,7 @@
 	- The result of matrix-vector multiplication is always a vector
 
 ### Linear Weighted Combinations
-In previous [[Chapter 3, 4, 5 - vector]] chapter, we calculated linear weighted combinations by having separate scalars and vectors, and then multiplying them individually. Another way of computing the same is put all the vectors in a Matrix and weights into elements of vector. 
+In previous [[Chapter 2, 3, 4 - vector]] chapter, we calculated linear weighted combinations by having separate scalars and vectors, and then multiplying them individually. Another way of computing the same is put all the vectors in a Matrix and weights into elements of vector. 
 
 $\lambda_1 v_1 + \lambda_2 v_2 + ... + \lambda_n v_n$ is equivalent to $Av$ . Let dim of each vector be $x$
 where $A = [v_1 v_2 ... v_n]$ stacked column wise . Dimension of A will be $x * n$
@@ -45,7 +45,7 @@ M  = np.array([ [2,3],[2,1] ])
 x  = np.array([ [1,1.5] ]).T
 Mx = M@x
 ```
-As seen in [[Chapter 3, 4, 5 - vector]] chapter we have different basis. We can vizualize this as each column changing the basis of our original vector. More details https://youtu.be/kYB8IZa5AuE?si=LrmZ_IRmjkhAj14W 
+As seen in [[Chapter 2, 3, 4 - vector]] chapter we have different basis. We can vizualize this as each column changing the basis of our original vector. More details https://youtu.be/kYB8IZa5AuE?si=LrmZ_IRmjkhAj14W 
 
 $M = \begin{bmatrix} 2 & 3 \\ 2 & 1\end{bmatrix}$ and $x = \begin{bmatrix}1 \\ 1.5 \end{bmatrix}$
 

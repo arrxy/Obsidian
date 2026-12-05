@@ -50,3 +50,21 @@ Another important operating system security technique is virtualization, providi
 The operating system presents each user with just the resources that class of user should see. 
 ###### Hypervisor
 A **hypervisor**, or **virtual machine monitor**, is the software that implements a virtual machine. It receives all user access requests, directly passes along those that apply to real resources the user is allowed to access, and redirects other requests to the virtualized resources.
+###### Sandbox
+A concept similar to virtualization is that of a sandbox. As its name implies, a **sandbox** is a protected environment in which a program can run and not endanger anything else on the system.
+###### Honeypot
+System to lure an attacker into an environment that can be both controlled and monitored
+
+##### Separation and Sharing
+The basis of protection is separation: keeping each user’s objects separate from all other users. Types of separations:
+1. **_physical separation_** : different processes use different physical objects
+2. **_temporal separation_** : processes having different security requirements are executed at different times
+3. **_logical separation_** : users operate under the illusion that no other processes exist, as when an operating system constrains a program’s accesses so that the program cannot access objects outside its permitted domain
+4. **_cryptographic separation_** : by which processes conceal their data and computations in such a way that they are unintelligible to outside processes
+
+We generally want to separate one user from another user’s objects, but we also want to be able to provide sharing for some of those objects. For example, two users with two bodies of sensitive data may want to invoke the same search algorithm or function call. We would like the users to be able to share the algorithms and functions without compromising their individual data.
+
+operating system can support separation and sharing in several ways: 
+1. **_Do not protect_** : Operating systems with no protection are appropriate when sensitive procedures are being run at separate times.
+2. **_Isolate_** : When an operating system provides isolation, different processes running concurrently are unaware of the presence of each other. Each process has its own address space, files, and other objects.
+3. 
