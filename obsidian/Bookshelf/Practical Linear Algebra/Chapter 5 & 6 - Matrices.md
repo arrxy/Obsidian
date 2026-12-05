@@ -185,4 +185,24 @@ Algorithm for determining whether a set of vectors is linearly independent:
 	2. r < M, vector set is linearly dependent
 
 ### Determinant
-The _determinant_ is a number associated with a square matrix. 
+Important rules: 
+1. it is defined only for square matrices
+2. it is zero for singular (reduced-rank) matrices.
+The determinant has a geometric interpretation, which is related to how much the matrix stretches vectors during matrix-vector multiplication. 
+
+#### Computing determinant
+2 x 2
+$$
+\det\left(\begin{bmatrix} a & b \\ c & d \end{bmatrix}\right)
+= \begin{vmatrix} a & b \\ c & d \end{vmatrix}
+= ad - bc
+$$
+4 x 4 is really complex. 
+if you ever need to compute the determinant, you use
+_==np.linalg.det()==_
+
+### The characteristic polynomial of the matrix
+$$
+\det(\mathbf{A} - \lambda\mathbf{I}) = \Delta
+$$
+**subtract $\lambda$ from every diagonal entry of $A$, then take the determinant**. Since $\lambda$ is a variable, the result $\Delta (\lambda)$ is a polynomial called the **characteristic polynomial**.
