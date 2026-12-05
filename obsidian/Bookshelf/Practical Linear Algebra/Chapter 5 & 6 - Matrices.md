@@ -165,7 +165,24 @@ There are several equivalent interpretations and definitions of matrix rank. Tho
 Simply put: shifted matrices have full rank. In fact, one of the primary goals of shifting a square matrix is to increase its rank from _r_ < _M_ to _r_ = _M_.
 An obvious example is shifting the zeros matrix by the identity matrix. The rank of $0 + I$ the resulting sum is a full-rank matrix.
 
-#### Rank Applications ?
+### Rank Applications ?
 1. $v \in C(A)$
 	**_augmenting_ a Matrix**
-	To augment a matrix means to add extra columns to the right-hand side of the matrix.
+	To augment a matrix means to add extra columns to the right-hand side of the matrix. You start with a ***base*** Matrix $M * N$, and an extra $M * K$, matrix. The augmented matrix is of size $M * (N + K)$ 
+
+	**Algorithm** for determining whether a vector is in the column space of a matrix:
+	- **Augment the matrix with the vector**. Let’s call the original matrix $A$ and the augmented matrix $\tilde A$.
+	- **Compute the ranks of the two matrices**.
+	- **Compare the two ranks**.
+		1. $rank(A) = rank(\tilde A)$ $=>$ Vector $v$ is in the column space of $A$
+		2. $rank(A) < rank(\tilde A)$ $=>$ Vector $v$ is not in column space of A
+
+### Linear Independence of a Vector Set
+Algorithm for determining whether a set of vectors is linearly independent:
+1. Put the vectors into a Matrix
+2. Compute the rank of the Matrix, compare that rank to the maximum possible rank of that matrix. 
+	1. r = M, vector set is linearly independent
+	2. r < M, vector set is linearly dependent
+
+### Determinant
+The _determinant_ is a number associated with a square matrix. 
