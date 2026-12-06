@@ -83,12 +83,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "obsidian/Bookshelf/Practical Linear Algebra/Chapter 8 - Matrix Inverse.md",
+                "file": "obsidian/Bookshelf/Security in Computing/Chapter 5 - Operating Systems.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Chapter 8 - Matrix Inverse"
+              "title": "Chapter 5 - Operating Systems"
             }
           }
         ],
@@ -170,7 +170,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Bookshelf/Introduction to Information Retrieval/Chapter 1 - Boolean Retrieval.md",
+                "file": "obsidian/Bookshelf/Security in Computing/Chapter 5 - Operating Systems.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -262,8 +262,8 @@
   },
   "active": "fc4f09e36ad6411a",
   "lastOpenFiles": [
-    "obsidian/images/inverse viz.png",
     "obsidian/Bookshelf/Practical Linear Algebra/Chapter 8 - Matrix Inverse.md",
+    "obsidian/images/inverse viz.png",
     "obsidian/images/submatrix.png",
     "obsidian/Bookshelf/Practical Linear Algebra/Practical Linear Algebra.md",
     "obsidian/Bookshelf/Practical Linear Algebra/Chapter 7 - Matrix Applications.md",

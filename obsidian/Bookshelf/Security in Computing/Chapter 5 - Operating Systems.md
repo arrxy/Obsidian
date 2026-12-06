@@ -67,4 +67,8 @@ We generally want to separate one user from another user’s objects, but we als
 operating system can support separation and sharing in several ways: 
 1. **_Do not protect_** : Operating systems with no protection are appropriate when sensitive procedures are being run at separate times.
 2. **_Isolate_** : When an operating system provides isolation, different processes running concurrently are unaware of the presence of each other. Each process has its own address space, files, and other objects.
-3. 
+3. **_Share all or share nothing_** : With this form of protection, the owner of an object declares it to be public or private.
+4. **_Share but limit access_** 
+5. **_Limit use of an object_** : This form of protection limits not just the access to an object but the use made of that object after it has been accessed.
+
+##### Hardware Protection of Memory
