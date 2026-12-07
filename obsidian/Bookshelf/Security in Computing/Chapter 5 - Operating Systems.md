@@ -72,3 +72,50 @@ operating system can support separation and sharing in several ways:
 5. **_Limit use of an object_** : This form of protection limits not just the access to an object but the use made of that object after it has been accessed.
 
 ##### Hardware Protection of Memory
+we describe several ways of protecting a memory space. We want a program to share selected parts of memory with other programs and even other users, and especially we want the operating system and a user to coexist in memory without the user’s being able to interfere with the operating system.
+1. ***Fence*** : a **fence** is a method to confine users to one side of a boundary. One implementation used a hardware register, often called a fence register, containing the address of the end of the operating system.![[fence.png|511]]
+2. ***Base/Bounds Registers*** : A variable fence register is generally known as a **base register**. ![[base-and-bound-registors.png|524]]
+   This technique protects a program’s addresses from modification by another user. When execution changes from one user’s program to another’s, the operating system must change the contents of the base and bounds registers to reflect the true address space for that user.
+   This change is part of the general preparation, called a ***context switch***, that the operating system must perform when transferring control from one user to another.
+3. ***Tagged Architecture*** : Base/bounds registers protect one contiguous memory range at a time, making it hard to give different fields different permissions or make selected values read-only after initialization. They also make it hard to share different, overlapping sets of data with different modules without copying or rearranging the data.
+   An alternative is **tagged architecture** where every portion of machine memory has extra bit/bits to identify access right to that word. One memory location may be protected as execute-only (for example, the object code of instructions), whereas another is protected for fetch-only (for example, read) data access, and another accessible for modification (for example, write).
+
+##### Virtual Memory
+Two more approaches to memory protection, each of which can be implemented on top of a conventional machine structure:
+1. ***Segmentation*** : Segmentation divides a program into logical units, such as a procedure, an array, or a module’s local data. Each segment has its own base address, bounds, and access permissions. This gives the effect of many base-and-bounds register pairs.
+   A code or data item within a segment is addressed as the pair _〈name_, _offset〉_, where _name_ is the name of the segment containing the data item and _offset_ is its location within the segment ![[segmentation.png|444]]
+   The operating system typically maintains a segment table for each process. To translate an address *〈name, offset〉*, the hardware looks up the segment’s base address and adds the offset. Processes share a segment when their table entries point to the same location in memory. Thus, a user’s program does not know what true memory addresses it uses. It has no way—and no need—to determine the actual address associated with a particular 〈name, offset〉. The〈name, offset〉 pair is adequate to access any data or instruction to which a program should have access.
+   ![[segment_address_translation.png|488]]
+   This hiding of addresses has three advantages for the operating system.
+	   1. The operating system can place any segment at any location or move any segment to any location, even after the program begins to execute.
+	   2. A segment can be removed from main memory (and stored on an auxiliary device) if it is not being used currently. (These first two advantages explain why this technique is called virtual memory
+	   3. Every address reference passes through the operating system, so there is an opportunity to check each one for protection.
+
+   The security benefits of segmentation: 
+	   1. Each address reference is checked—strictly within the size of the segment—for protection.
+	   2. Many different classes of data items can be assigned different levels of protection.
+	   3. Two or more users can share access to a segment, with potentially different access rights.
+	   4. A user cannot generate an address or access to an unpermitted segment.
+
+2. ***Paging*** : An alternative to segmentation is paging. The program is divided into equal-sized pieces called pages, and memory is divided into equal-sized units called page frames. (For implementation reasons, the page size is usually chosen to be a power of 2 between 512 and 4096 bytes.) As with segmentation, each address in a paging scheme is a two-part object, this time consisting of 〈 page, offset〉. Each address is again translated by a process similar to that of segmentation: The operating system maintains a table of user page numbers and their true addresses in memory. The page portion of every 〈 page, offset〉 reference is converted to a page frame address by a table lookup; the offset portion is added to the page frame address to produce the real memory address of the object referred to as 〈 page, offset〉.
+   ![[page_address_translation.png|431]]
+   Paging allows the security advantages of segmentation with more efficient memory management.
+   
+
+### Security in the Design of Operating Systems
+#### Layered Design
+
+As described previously, a nontrivial operating system consists of at least four levels: hardware, kernel, executive, and user. Each of these layers can include sublayers. The user level may also have quasi-system programs, such as database managers or graphical user interface shells, that constitute separate layers of security themselves.
+
+#### Layered Trust
+
+A secure operating system can be organized as concentric layers. The innermost layers handle the most sensitive operations, and processes closer to the center are more trusted and have greater access. To enforce logical separation, the inner layers mediate access by outer layers.
+
+In Peter Neumann’s Provably Secure Operating System (PSOS), each layer encapsulates the layers beneath it and exposes services to the layers above. Removing an outer layer leaves a coherent system with fewer capabilities.
+
+#### Kernelized Design
+
+The **kernel**, also called the **nucleus** or **core**, handles an operating system’s lowest-level functions, including synchronization, interprocess communication, and interrupt handling. 
+The **security kernel** enforces security across the operating system and provides security interfaces between the hardware, the OS, and other system components. It typically resides within the OS kernel. Security kernel: locus of all security enforcement.
+There are several good design reasons why security functions may be isolated in a security kernel. 
+1. 
