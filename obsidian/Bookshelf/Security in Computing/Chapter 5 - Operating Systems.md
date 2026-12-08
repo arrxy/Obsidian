@@ -118,4 +118,64 @@ In Peter Neumann’s Provably Secure Operating System (PSOS), each layer encapsu
 The **kernel**, also called the **nucleus** or **core**, handles an operating system’s lowest-level functions, including synchronization, interprocess communication, and interrupt handling. 
 The **security kernel** enforces security across the operating system and provides security interfaces between the hardware, the OS, and other system components. It typically resides within the OS kernel. Security kernel: locus of all security enforcement.
 There are several good design reasons why security functions may be isolated in a security kernel. 
-1. 
+- **Coverage** - The security kernel checks every access to a protected object.
+- **Separation** - Isolating security mechanisms from the rest of the OS and from user space helps protect them from tampering.
+- **Unity** - Centralizing security functions makes faults easier to trace.
+- **Modifiability** - Localized changes are easier to make and test, and their effects on interfaces are easier to track.
+- **Compactness** - Limiting the kernel to security functions keeps it small.
+- **Verifiability** - A small kernel is easier to analyze rigorously. Formal methods can check that its states and transitions preserve security.
+
+##### Reference Monitor
+The most important part of a security Kernel is _reference monitor_, the portion that controls accesses to objects. The reference monitor mediates every access by a subject to an object, allowing only what the security policy permits.
+Its checks can be distributed across the code that controls access to files, devices, memory, and interprocess communication. Together, these checks form a boundary that every access must cross.
+A _reference monitor_ must be : 
+- _tamperproof_, that is, impossible to weaken or disable
+- _unbypassable_, that is, always invoked when access to any object is required
+- _analyzable_, that is, small enough to be subjected to analysis and testing, the completeness of which can be ensured
+
+#### Secure Design Principles
+
+- least privilege
+- economy of mechanism
+- open design
+- complete mediation
+- permission based
+- separation of privilege
+- least common mechanism
+- ease of use
+
+#### Trusted Systems
+A **trusted system** has evidence that it enforces a defined security policy. The degree of trust depends on the data, the operating environment, and the strength of that evidence. A trusted operating system, for example, can limit what untrusted code can access and let users perform approved operations without giving them direct access to sensitive data.
+
+A trusted system needs three things.
+
+- **A defined policy** that specifies what the system must protect and which operations it allows.
+- **Adequate mechanisms** to enforce that policy.
+- **Independent evaluation** to verify that those mechanisms are appropriate, correctly implemented, and effective.
+
+For **trusted software**, rigorous analysis and testing assess four properties.
+
+- **Functional correctness** - The software behaves as specified.
+- **Integrity** - Invalid or unauthorized requests leave data intact.
+- **Limited privilege** - The software uses only the access it needs and keeps sensitive data and permissions from untrusted callers.
+- **Appropriate assurance** - The depth of evaluation matches the sensitivity of the data and the risks of the environment.
+
+A **trusted process** can violate security policy if it runs incorrectly. A **trusted product** has been evaluated and approved. The **trusted computing base (TCB)** is the full set of hardware, firmware, and software mechanisms that together enforce the system’s security policy.
+
+##### Trusted Computing Base (TCB)
+Trusted computing base (TCB): everything necessary for a system to enforce its security policy.
+A correctly implemented **trusted computing base (TCB)** protects itself and enforces the system’s security policy even if every component outside it is malicious.
+The **trusted computing base (TCB)** includes the components the system relies on to enforce its security policy.
+- **Hardware** - Processors, memory, registers, clocks, and I/O devices.
+- **Process isolation** - Mechanisms that separate and protect security-critical processes.
+- **Security files** - The access control database and records used for identification and authentication.
+- **Protected memory** - Memory safeguards that prevent tampering with the reference monitor.
+- **Interprocess communication** - Mechanisms that let TCB components exchange data and invoke one another securely. For example, the reference monitor can pass event data to the audit routine.
+  
+  ![[tcb vs nontcb.png|528]]
+  The **trusted computing base (TCB)** protects each domain’s confidentiality and integrity by monitoring four kinds of operations.
+
+- **Process activation** — Protects security-sensitive state during context switches, including registers, memory mappings, and file access permissions.
+- **Execution domain switching** — Controls calls across domains and access to the data and services they provide.
+- **Memory protection** — Checks memory accesses to protect each domain’s code and data from unauthorized reads and writes.
+- **I/O operations** — Mediates transfers that can cross multiple domains, from user programs to hardware devices.
