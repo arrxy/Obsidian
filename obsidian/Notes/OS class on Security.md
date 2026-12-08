@@ -96,10 +96,10 @@ The slides have enough information.
 *A login cookie is a familiar example. After you sign in, the website gives your browser a cookie that identifies your session. If the cookie is signed, the server can detect whether its contents were changed.*
 
 ## Former Models of Secure Systems
-### Slide 28 - Multilevel Security
+#### Slide 28 - Multilevel Security
 - Give users **clearances** and documents **classification labels**, such as Confidential, Secret, and Top Secret.
 - "Once we’ve labeled everything, we still need rules for how information can move between levels."
-### Slide 29 - Bell-LaPadula
+#### Slide 29 - Bell-LaPadula
 1. No READ UP - A process running at **Secret** can’t read a **Top Secret** file.
 2. No WRITE DOWN - A process running at **Top Secret** can’t write to a **Secret** file, where someone with lower clearance could read what it wrote.
 ### Slide 30 & 31- Multilevel Security Systems
@@ -140,9 +140,78 @@ Stronger Algorithm exists, example ***AES***, makes it difficult (impossible as 
 Sharing the key is a major problem, what if the key is compromised in transit. Here Public Key Cryptography comes to play
 ### Slide 47 - Public and Private Keys
 Now instead of a secret key, we have a pair of keys. Public key and Private Key. 
-Public Key can be broadcasted, but private key as the name suggests 
+Public Key can be broadcasted, but private key as the name suggests should be private.
+Now let's say we have Alice and Bob, wand Alice wants to send a message to Bob. 
+Alice has Bob's Public key, Alice encrypts the message for Bob with Bob's Public Key, and signs with her Private Key. Only Bob can decrypt with his private key, and can validate the signature using Alice's public key.
 ### Slide 48 - Public-Key Algorithms
-### Slide 49 - Key Exchange
-### Slide 50 - Diffie–Hellman Paint Analogy
+RSA, Elliptic Curve Algorithms
+### Slide 49, 50 - key Exchange & Diffie–Hellman Paint Analogy
+##### Diffie–Hellman Key Exchange
+
+Alice and Bob agree on a public base $g$ and a public modulus $n$. Alice keeps her exponent $a$ private, and Bob keeps his exponent $b$ private.
+###### 1. Exchange public values
+$$
+\begin{aligned}
+A &= g^a \bmod n && \text{(Alice sends to Bob)} \\
+B &= g^b \bmod n && \text{(Bob sends to Alice)}
+\end{aligned}
+$$
+###### 2. Compute the shared secret
+Each person raises the received value to their own private exponent.
+
+$$
+\begin{aligned}
+K_{\text{Alice}} &= B^a \bmod n = g^{ba} \bmod n \\
+K_{\text{Bob}} &= A^b \bmod n = g^{ab} \bmod n
+\end{aligned}
+$$
+
+Since $ba = ab$, both get the same shared secret, $K = g^{ab} \bmod n$.
+###### What if someone multiplies the public values?
+$$
+AB \equiv g^{a+b} \pmod n
+$$
+Multiplying the public values **adds** the exponents. Raising the received value to a private exponent **multiplies** them.
 ### Slide 51 - Hash Functions
-### Slide 52 - 
+What is a good Hash function. Hash(x) = y
+1. It should be very difficult to get x, provided you have y
+2. It should be very difficult to get z, where Hash(z) = y
+3. It should be very difficult to find a and b, where Hash(a) = Hash(b)
+## Authentication
+### Slide 53 - Authentication
+There are 3 terms you will hear ofter.
+1. ***Identification*** - asks, "Who do you claim to be?" You enter your NetID to tell the system which account you’re trying to use.
+2. ***Authentication*** - asks, "Can you prove it?" You use a password or passkey to prove you’re the person who controls that account.
+3. ***Authorization*** - asks, "What are you allowed to do?" The system checks your permissions. A student can view their own grades, while an instructor can enter grades for the class.
+We will only discuss about Authentication. Usually it is done by 
+- **Something you know**
+- **Something you have**
+- **Something you are**
+### Slide 54 - Passwords
+A password is something you know. The basic idea is simple. You enter a string, ideally which only you should know, and the system checks whether it matches the secret you set earlier. Passwords are easy to change. The harder question is what the system should store so it can check them.
+### Slide 55, 56 - Password Storage
+Imagine the server saves everyone’s passwords as plain text. If somebody gets a copy of that database, they can read every password immediately. If users reused those passwords, the same breach can put their accounts on other websites at risk.
+Instead of a plain text we use a cryptographic hash function, ***which should be a one way Hash***, on our server. Now every time someone enters a password, the hash is computed and confirmed.
+### Slide 57 - How Passwords are Broken
+Remember, hashing is easy in the forward direction. If someone steals the hashes, they can still check whether a guess produces a matching hash. The slide gives us two ideas. Precomputation means doing that work in advance and saving the results. A dictionary attack starts with candidates people are more likely to choose
+### Slide 58 - Password Salts
+Say two users choose the same password. With plain hashing, their stored values are identical. A salt is a random value stored alongside each password hash. Give those two users different salts, and the same password produces different stored hashes. This means someone who precomputed a table for one salt can’t reuse it for every account
+### Slide 59 - Time- and Memory-Hard Password Hashing
+A salt limits how much work someone can reuse. We also want each individual guess to cost more. Bcrypt has a configurable work factor, so we can make each hash take longer. Scrypt also raises the memory cost. That makes it more expensive to test large numbers of guesses in parallel.
+### Slide 60, 61 - OTP
+### Slide 62, 63 - Lamport hash Chain
+Can we get a sequence of one-time codes without mailing a list? Start with a secret and hash it. Then hash the result, and keep going. Each step forward is easy to compute. Given only one value in the chain, finding the value just before it is supposed to be hard.
+The server starts by storing the last value in the chain. For the first login, the user sends the value one step before it. The server hashes that value once and checks whether it reaches what it already stored. If it matches, the server saves the value the user just sent. Each successful login moves the server one step backward along the chain
+### Slide 64, 65 - Challenge-Response
+Here the server starts by sending the client a fresh random value called a challenge. The client uses that challenge and its secret to compute a response. The server checks the response. The client proves it has the secret without sending the secret itself.
+In the slide’s example, both sides already know the secret \(s\). The server sends a fresh random value \(r\), and both sides compute \(f(r+s)\). The server compares its result with what came back. If someone records that response, it was computed for that particular challenge. The next login gets a different challenge.
+
+## Software Security
+### Slide 84 - Software Security
+Earlier, we talked about who gets access to a resource. Now let’s look at what happens when the program enforcing those rules has a bug. In C and C++, many memory operations rely on the programmer to respect the bounds and lifetime of an object. If the program writes outside those bounds, it can corrupt memory that belongs to something else.
+### Slide 85 - Stack Buffer Overflows
+A function’s stack frame can hold local variables and a saved return address. The return address tells the CPU where to resume when the function finishes. If a write goes past the end of a local array, it can corrupt nearby data, including that saved address. That’s how a mistake in copying data can affect the program’s control flow.
+### Slide 86 - Classic Buffer Overflow
+... 
+### Slide 92
+DEP - Data Execution prevention
