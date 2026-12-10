@@ -4,39 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "aea5c1bdd9cf26e1",
+        "id": "657dbf2d9c9aea52",
         "type": "tabs",
         "children": [
           {
-            "id": "273054eb0cfff8e8",
+            "id": "11d996d6d328e081",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "obsidian/Bookshelf/Security in Computing/Chapter 5 - Operating Systems.md",
+                "file": "obsidian/Bookshelf/Introduction to Information Retrieval/Chapter 2 - The term vocabulary and postings lists.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Chapter 5 - Operating Systems"
-            }
-          },
-          {
-            "id": "a99ca68706a820ab",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "obsidian/Notes/OS class on Security.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "OS class on Security"
+              "title": "Chapter 2 - The term vocabulary and postings lists"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -204,10 +189,11 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "a99ca68706a820ab",
+  "active": "11d996d6d328e081",
   "lastOpenFiles": [
-    "obsidian/Bookshelf/Security in Computing/Chapter 5 - Operating Systems.md",
     "obsidian/Notes/OS class on Security.md",
+    "obsidian/Notes/Deep Learning",
+    "obsidian/Bookshelf/Security in Computing/Chapter 5 - Operating Systems.md",
     "obsidian/Bookshelf/Security in Computing/Security in Computing, 6th Edition.md",
     "obsidian/images/tcb vs nontcb.png",
     "!tcb vs nontcb.png.md",
@@ -226,7 +212,7 @@
     "obsidian/Bookshelf/Practical Linear Algebra/Chapter 5, 6 - Matrices.md",
     "obsidian/Bookshelf/Practical Linear Algebra/Chapter 2, 3, 4 - vector.md",
     "obsidian/Bookshelf/Introduction to Information Retrieval/Introduction to IR.md",
-    "obsidian/Bookshelf/Introduction to Information Retrieval/Chapter 2 - The term vocabulary and postingslists.md",
+    "obsidian/Bookshelf/Introduction to Information Retrieval/Chapter 2 - The term vocabulary and postings lists.md",
     "obsidian/Bookshelf/Introduction to Information Retrieval/Chapter 1 - Boolean Retrieval.md",
     "obsidian/images/Auth Functions Spanning Layers.png",
     "obsidian/Bookshelf/Security in Computing/Chapter 2 - Toolbox Authentication, Access Control, and Cryptography.md",
