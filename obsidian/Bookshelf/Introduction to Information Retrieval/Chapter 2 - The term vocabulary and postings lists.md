@@ -32,3 +32,4 @@
 
 
 ### Faster postings list intersection using skip pointers
+A postings list is already sorted list of document ids, example if you search `apple AND bananas`  the search engine intersects both the terms' postings list to retrieve document ids common in both.
