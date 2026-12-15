@@ -6,3 +6,6 @@ Chapter 6: [[Chapter 6 - Scoring, term weighting and the vector space model]]
 Chapter 7: [[Chapter 7 - Computing scores in a complete search system]]
 Chapter 19 : [[Chapter 19 - Web Search Basics]]
 Chapter 20: [[Chapter 20 - Web Crawling and Indexes]]
+
+Not in book (important to IR) 
+[[Neural Information Retrieval]]
