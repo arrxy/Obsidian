@@ -355,8 +355,12 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "90961e5d56f83f04",
+  "active": "b289607c7dc71065",
   "lastOpenFiles": [
+    "obsidian/images/splade.png",
+    "obsidian/images/colBERT.png",
+    "obsidian/images/dpr.png",
+    "obsidian/images/cross-encoder.png",
     "obsidian/Bookshelf/Introduction to Information Retrieval/Introduction to IR.md",
     "obsidian/Bookshelf/Introduction to Information Retrieval/Neural Information Retrieval.md",
     "encoder.md",
@@ -380,14 +384,11 @@
     "obsidian/images/sql_rag.png",
     "obsidian/images/multimodal-rag.png",
     "obsidian/images/semantic-retriever.png",
-    "obsidian/images/semantic-retriever.png",
-    "obsidian/images/rag-architecture.png",
     "obsidian/Bookshelf/AI Engineering",
     "obsidian/Notes/OS class on Security.md",
     "obsidian/Notes/Deep Learning",
     "obsidian/Bookshelf/Security in Computing/Chapter 5 - Operating Systems.md",
     "obsidian/Bookshelf/Security in Computing/Security in Computing, 6th Edition.md",
-    "obsidian/images/tcb vs nontcb.png",
     "!tcb vs nontcb.png.md",
     "obsidian/Notes",
     "obsidian/Bookshelf/Practical Linear Algebra/Practical Linear Algebra.md",
