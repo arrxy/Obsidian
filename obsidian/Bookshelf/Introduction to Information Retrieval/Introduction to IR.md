@@ -9,3 +9,5 @@ Chapter 20: [[Chapter 20 - Web Crawling and Indexes]]
 
 Not in book (important to IR) 
 [[Neural Information Retrieval]]
+[[lecture 1 - Questions]]
+[[lecture 2 - Questions]]
