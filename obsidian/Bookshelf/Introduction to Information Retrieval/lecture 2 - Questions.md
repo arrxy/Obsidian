@@ -163,4 +163,79 @@ Heap (1,2,3) -> 1
 	d + 1 buffers
 	We take the min from heap, and increment the pointer of the array
 
-Q18. 
+Q18. Phase 1 produces 6400/100 = 64 sorted runs.
+Total merge-phase time d = 2
+passes required = $log_2(64) = 6$ 
+Size of each buffer = 100/ (d + 1) = 100/3 = 33.33 MB
+Time to read or write 1 buffer = 10 ms + 33.33 / 100 = 10 + 333.33 ms = 343.33 ms
+Number of buffer loads = 6400/33.33 = 193
+Time read + write = 193 x 343.33 ms x 2 = 132 s per pass
+6 × 131.8 = **≈ 791 s ≈ 13.2 min**.
+
+For d = 4
+Phase 1 produces 6400/100 = 64 sorted runs
+total passes = $log_464$ = 3
+size of each buffer = 100/5 = 20 MB
+Time to read or write 1 buffer = 10 + 20/100 * 1000 = 210 ms
+number of buffer loads = 6400/20 = 320
+Time read + write = 320 x 210 x 2 ms = 134 s
+3 x 134 s = 6.7 min
+
+For d = 8
+Phase 1 produces 6400/100 = 64 sorted runs
+total passes = $log_864$ = 2
+size of each buffer = 100/9 = 11.11 MB
+time to read 1 buffer = 10 + 11.11/100 * 1000 = 121.1 ms
+number of buffer loads = 6400/11.11 = 577
+time read + write = 577 * 121 ms * 2 = 140 s
+total = 140 x 2 = 4.6 mins
+
+Q19. Choose d not too small (fewer passes) and not too large (bigger buffers, so seeks don't dominate), which typically means 1–2 merge passes. Make the output buffer larger than the input buffers (e.g. 16 × 5 MB inputs, 20 MB output), and use double buffering to overlap I/O with CPU. Unix sort uses this same algorithm and writes temp files to /var/tmp by default, so make sure that directory has enough space (or change it) and set the available memory. Mergesort is bottom-up (sort runs, then d-way merge). Quicksort/postal sort is top-down (d-way split until the pieces fit in memory). Both are d-way rather than binary and have similar cost. B+-trees use high degree because each node fills a disk block, which makes the tree shallow, so a lookup needs only a few disk accesses.
+
+## E. Index Building
+
+Q20. d1 = "the cat sat", d2 = "cat and dog", d3 = "the dog"
+
+Q21. DIMDS inserts each parsed posting into a dynamic in-memory structure (hash table with a linked list per term, or a search tree) and writes the index to disk at the end. It's bad because once the data exceeds RAM, swapping causes many small random I/Os. Even in RAM it's slower than bulk sort-based building (cache misses), and pointer overhead wastes memory. It's OK only when the data fits in RAM, e.g. for the lexicon or small subindexes. 
+
+Q22. Merge Sort Index building: 
+1. Parse the documents, generate postings, write postings
+2. I/O efficient sort
+3. Scan sorted file, convert into compressed index
+
+Improved version:
+1. Parse documents, generate postings, and write postings out to a large buffer in RAM. Whenever buffer full, sort and write into temp file
+2. Use I/O-efficient merging to merge temp files. During final merge, pipe output buffer into next step. 
+3. Scan sorted file, convert into compressed index
+
+2 compression tricks:
+1. **Combine duplicates.** When sorting the buffer, postings with the **same term and docID are merged by adding their frequencies**. So you can generate plain (term, docID) per occurrence, and the sort turns them into (term, docID, freq).
+2. **Drop repeated terms.** After sorting, all postings for a term are adjacent, so write the term **once with a count**, then just (docID, freq) pairs. E.g. 4 dog postings → write `dog, 4` followed by four (docID, freq) posts. The merge code must then handle this format.  
+
+Q23. Term IDs are integers that replace ASCII terms in the intermediate postings. They're smaller, fixed-size (32-bit), and faster to sort and write. They can be assigned in order of first appearance (one pass), by frequency, or alphabetically. The last two need two passes or sampling. The lexicon holds the term → ID mapping and must be kept in memory during parsing. Term IDs don't appear in the final index.
+
+Q24. Split the collection into subsets whose index fits in memory. Build a full inverted index for each subset in RAM (e.g. hash table plus linked lists) and write it out. Then merge all the subindexes into one, which requires merging inverted lists, the lexicon, and the page table (an extension of d-way merge). Advantages: temp data stays compressed during building, and the index-merge code is reusable for index updates.
+
+Q25. Partition the lexicon into p barrels holding roughly equal numbers of postings. While parsing, send each posting to its barrel's output buffer and append the buffer to that barrel's temp file when full. Then sort each barrel (recursing if it doesn't fit in RAM). Partitioning by first letter is very uneven. Hashing is easy and balanced but scatters related terms and loses alphabetical order. Alphabetic ranges are balanced and ordered but need sampling first. This is an I/O-efficient quicksort, a top-down multi-way split, as opposed to bottom-up merge-sort indexing, with about the same complexity.
+
+Q26. All the optimized methods read the input once, write and re-read intermediate postings, and write the final index, using scans, merges, splits, and sorts. Design choices: binary vs ASCII intermediates, compressed or not, terms vs term IDs, whether lists must be alphabetical, and whether the lexicon and URL table fit in memory. DocID assignment (crawl order, by URL, by quality) strongly affects size and speed: clustering similar docs gives small gaps and better compression, and quality ordering helps early termination. Dense retrieval instead embeds queries and docs as transformer vectors and uses ANN search, most often with graph-based indexes (HNSW, DiskANN/Vamana).
+
+## F. Index maintainance
+
+Q27. a. A 700 word document with 250 unique words arrive. If we insert it directly, we will have a lot of random reads and random writes, and data shuffling. The general fix is to keep a small additional dynamic index in memory. When memory is full we flush it to disk. And every search goes to all the available indexes. In the background whenever 2 indexes of the same size are there we merge it in a background process. 
+
+b. The 3 update operations are (UPDATE, CREATE, DELETE). 
+Logarithmic merge goes as follows, we keep indexes on disk, and another small dynamic index in memory. Whenever the in memory index is full, we flush it to disk. Now on the disk, whenever we have 2 indexes of the same size we merge. Let's understand using an example. 
+Suppose on disk size is 8 and mem size is 2, next when 2 is full, now on disk are (2, 8), again full, on disk (2,2,8) => (4, 8) => (2,4,8) => (2,2,4,8) => (4,4,8) => (8,8) => 16.
+$log_2(64/1)$ 6 indexes. It merges in the background so that search queries are not affected. 
+
+c. Deletion, we do not touch the list. We create a blacklist of deleted items. Put the docID on a **blacklist of deleted docs**. That's one cheap write. **During query processing:** ignore any result whose docID is on the blacklist. **During merging:** drop the postings of blacklisted docs. The garbage gets cleaned up lazily, for free, when indexes merge anyway.
+**Replacement, the simple way:** **delete the old version** (blacklist it) and **insert the new version with a new, higher docID**, like any new doc.
+
+d. **Replacement, the smart way: negative postings.** Say doc 42 had one "cat" changed to "dog", in a non-positional (docID, freq) index:
+- Add a posting **(42, −1) to "cat"** and **(42, +1) to "dog"**, in the in-memory index.
+- **The document keeps its old docID (42).**
+- **During merges:** combine the positive and negative postings for the same term and docID. E.g. cat had (42, 3) on disk plus (42, −1) in the new index → merged result (42, 2). If a frequency reaches 0, drop the posting.
+- **During query processing:** the postings for doc 42 may be split across several indexes, so the query processor must **also add them up** before scoring.
+- Alternative: write new posts for cat and dog with the **correct new frequencies**, letting the newer one override the older one.
+Logarithmic merge isn't always best because the right merge policy depends on how often each term is inserted versus queried. Hot query terms should have their lists merged eagerly, because queries otherwise read many fragments. Frequently updated but rarely queried terms are better merged lazily. The best strategy uses different policies for different terms. Also, the other data (PageRank, spam scores, clicks) needs updating too.
